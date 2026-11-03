@@ -137,7 +137,7 @@ Inspection fits the implementation to the codebase; it is not an architecture su
 3. Does anything in the issue conflict with repository reality?
 4. Is there a concrete correctness, security, or data-integrity issue the issue missed?
 
-Read the files the issue actually touches and their nearest neighbors, on the base branch. Search for existing equivalents before adding anything. Review the predecessor issue's implementation when useful. Identify the touched area's validation, error, logging, and testing patterns. Check whether the behavior is partly implemented. Run focused baseline checks when practical. Then stop: no unrelated archaeology or refactoring.
+Read the files the issue actually touches and their nearest neighbors, on the base branch. Find every reader and writer of the data you change by searching for its table, column, and model names, including raw SQL strings; a changed meaning has to reach every query that relies on it. Search for existing equivalents before adding anything. Review the predecessor issue's implementation when useful. Identify the touched area's validation, error, logging, and testing patterns. Check whether the behavior is partly implemented. Run focused baseline checks when practical. Then stop: no unrelated archaeology or refactoring.
 
 ## 8. Plan the smallest implementation, then compile it
 

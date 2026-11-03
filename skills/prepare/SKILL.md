@@ -62,7 +62,9 @@ Look at what is relevant to the issue's domain:
 - request handlers, request/response schemas, and API conventions (auth, response shape, status codes);
 - events and queues, and existing concurrency and idempotency patterns;
 - tests covering adjacent behavior;
-- the implementation of directly preceding issues in the same area.
+- the implementation of directly preceding issues in the same area;
+- every reader and writer of the data the issue changes (search table, column, and model names, including raw SQL), so the rewritten issue names them all;
+- how the lifecycles the issue relies on actually behave in code (for example, whether a "session" keeps its id across refreshes). A proposed mechanism that contradicts them must be corrected in the rewrite.
 
 When several repositories are touched, audit every shared contract between them (API shapes, enum values, event payloads, shared types) on each side, and record which side owns it.
 

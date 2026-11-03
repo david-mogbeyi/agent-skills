@@ -43,7 +43,7 @@ If the issue has already been through `prepare`, treat its rewritten description
 
 ## 3. Read the authoritative documents that apply
 
-For each document in the profile's "Authoritative documents" table whose "Read when" condition matches this issue, read the relevant sections. Treat them as an authoritative source for behavior, states, and terminology alongside the documents linked from the issue. A conflict between the issue and such a document is a finding (see step 12). If a document that applies cannot be opened, report that as a blocker rather than proceeding without it.
+For each document in the profile's "Authoritative documents" table whose "Read when" condition matches this issue, read the relevant sections. For a document too large to read whole, search it for the issue's domain terms and read the matching sections; say in the report which sections you read. When it is unclear whether a condition matches, search the document for the issue's terms rather than skipping it. Treat them as an authoritative source for behavior, states, and terminology alongside the documents linked from the issue. A conflict between the issue and such a document is a finding (see step 12). If a document that applies cannot be opened, report that as a blocker rather than proceeding without it.
 
 ## 4. Check dependency readiness
 
@@ -54,6 +54,8 @@ For every dependency that materially affects this issue:
 - Treat a dependency marked done in the tracker but absent from the repository as unresolved. Tracker status is a claim, not evidence.
 - Do not recurse into unrelated dependency trees; inspect only enough to establish whether this issue can proceed.
 
+Dependencies are not only tracker relations. An issue with none still depends on internal contracts (how a lifecycle, a token, or a state actually behaves in code) and, in a multi-repo project, on what sibling repositories do: which clients call the endpoint, when they call it, and which old versions are still installed. When the issue changes or relies on a shared contract, check the sibling repositories the profile lists, on their base branches.
+
 ## 5. Validate the issue's assumptions against the repository
 
 For everything the issue assumes exists (models, tables, enum values, services, modules, auth helpers, events, request/response schemas, API contracts, fields, feature flags, config, provider abstractions), confirm it exists and note where, or flag it as missing. Do not create missing pieces.
@@ -63,6 +65,8 @@ For everything the issue assumes exists (models, tables, enum values, services, 
 Find the simplest existing pattern a future implementation should follow: request handling, service conventions, authorization, error handling, transactions, event publishing, data-access conventions, validation, API documentation, testing. Do not recommend a new abstraction when a suitable one exists. Reference actual paths and symbols.
 
 ## 7. Predict the implementation surface
+
+Before predicting it, find every reader and writer of the data the issue changes: search for the table, column, and model names across the repository, including raw SQL strings, not just the obvious service. A change to what "active" means must reach every query that filters on it.
 
 Give a high-level expected change surface (likely affected areas, not mandatory filenames unless you are confident) and a short list of adjacent areas that should **not** need to change. This lets later stages notice when an implementation sprawls. Do not fix a file count.
 
@@ -94,6 +98,7 @@ Sort everything into exactly these buckets:
 
 - **Blocking issue:** a required dependency is missing from the repository; the issue references a state defined nowhere; two authoritative specs contradict each other on core behavior; a criterion needs data with no current source of truth; a required API or provider contract does not exist; a domain concept has conflicting implementations; correct transactional behavior is impossible with the current dependency; the scope needs a much larger architectural surface than the issue describes.
 - **Low-risk assumption:** a reasonable choice can be made from repository conventions and is unlikely to change product behavior (for example, which existing field to treat as canonical).
+- **A proposed mechanism that is wrong** (it would break the issue's own acceptance criteria if built literally) is a low-risk assumption when the intent is clear and a correction exists that changes no product behavior; state the correction and the evidence. It is a blocker when every correction would change product behavior, or the intent itself is unclear.
 - **Not a blocker:** exact naming, file placement, one helper versus two, optional refactors, future extensibility, test naming, unrelated debt. Do not report these at all.
 
 ## 14. Choose the readiness status
