@@ -1,0 +1,134 @@
+# Project profile
+
+<!--
+Copy this file to `.agents/project-profile.md` in your repository, or in the
+parent folder that holds several sibling repositories, and fill it in.
+
+Every skill in this collection reads this file before doing anything else. The
+skills hold the process; this file holds the facts about your project. Keep it
+short and factual: the skills already know how to prepare, check, build and
+review a ticket, they only need to know where things are and which commands
+prove the work.
+
+Delete the guidance comments once a section is filled in. Delete a section
+that does not apply rather than leaving it empty.
+-->
+
+## Product
+
+<!-- One paragraph: what the product is, who uses it, and its stage. -->
+
+- **Stage:** MVP <!-- MVP | growth | mature. Skills apply the "smallest clean solution" bar most strictly at MVP. -->
+- **Users and roles:** <!-- e.g. buyer, seller, admin. Name the roles the authorization checks should know about. -->
+
+## Repositories
+
+<!--
+One row per repository. A single-repo project has one row. Paths are relative
+to this file. The base branch is the branch pull requests target.
+-->
+
+| Name | Path | Role | Base branch |
+|---|---|---|---|
+| api | `.` | HTTP API and background workers | `main` |
+
+<!--
+For several repositories, also state the order changes must merge and deploy
+in when a contract changes, for example: "api first, then web, then mobile".
+-->
+
+## Tracker
+
+<!--
+Say which issue tracker you use and how the agent reaches it. Write the
+concrete tool or command for each operation, so the skills never guess.
+Examples for common trackers are at the bottom of this file.
+-->
+
+- **Kind:** <!-- linear | github-issues | jira | none -->
+- **Issue id pattern:** `ABC-123`
+- **Read an issue (with comments, relations, attachments):** <!-- tool or command -->
+- **Update an issue description:** <!-- tool or command -->
+- **Comment on an issue:** <!-- tool or command -->
+
+## Branches, commits and pull requests
+
+- **Branch name:** `<issue-id>-<short-kebab-description>`
+- **Pull request title:** `[<issue-id>] <Concise title>`
+- **Code host:** GitHub <!-- the pr-review skill posts reviews through the `gh` CLI -->
+- **Never:** <!-- e.g. force-push, push to the base branch, merge your own PR -->
+
+## Quality gates
+
+<!--
+The exact commands that prove a change, per repository, in the order to run
+them. Mark any that need a running service (database, emulator) and how to
+start it. Skills cross-check these against CI config, and CI wins on conflict.
+-->
+
+### api
+
+| Gate | Command | Needs |
+|---|---|---|
+| Format | `npm run format:check` | |
+| Types | `npm run typecheck` | |
+| Lint | `npm run lint` | |
+| Unit tests | `npm test` | |
+| Integration tests | `npm run test:integration` | Postgres on `TEST_DATABASE_URL` |
+| Build | `npm run build` | |
+
+## Testing conventions
+
+<!--
+How tests are named, where they live, which level is preferred, and any
+assertion rules reviewers enforce. For example: "prefer integration tests
+against a real database over unit tests with mocks".
+-->
+
+## Authoritative documents
+
+<!--
+Specs the skills must read when a ticket touches their area. Say when each one
+applies. Leave out anything private you would not want an agent to open.
+-->
+
+| Document | Location | Read when |
+|---|---|---|
+| Product requirements | <!-- link or path --> | the ticket changes user-facing behaviour |
+
+## Review checklist
+
+<!--
+Project-specific rules the pr-review skill checks on top of its general
+rubric: framework conventions, money and time handling, data access rules,
+logging rules, migration rules. Write each as a checkable question and point
+to where the rule is written down (AGENTS.md section, file, or example).
+-->
+
+- Money is stored as a decimal type and never handled as a float. (`docs/money.md`)
+
+## Out of scope by default
+
+<!--
+Product surfaces that tickets must not build unless the ticket explicitly
+asks for them. This stops an agent from building ahead of the roadmap.
+-->
+
+---
+
+## Tracker examples
+
+**Linear (MCP connector)**
+- Read: `get_issue` for the issue, `list_comments` for its discussion.
+- Update description: `save_issue` with the issue id and new `description`.
+- Comment: `save_comment`.
+
+**GitHub Issues (`gh` CLI)**
+- Read: `gh issue view <number> --comments --json title,body,labels,comments`
+- Update description: `gh issue edit <number> --body-file <file>`
+- Comment: `gh issue comment <number> --body-file <file>`
+
+**Jira (CLI or MCP connector)**
+- Read: the connector's get-issue tool, or `jira issue view <KEY> --comments 50`
+- Update description: the connector's edit tool, or `jira issue edit <KEY> --body "$(cat <file>)"`
+- Comment: `jira issue comment add <KEY> "$(cat <file>)"`

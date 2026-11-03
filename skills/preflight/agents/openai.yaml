@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Preflight'
+  short_description: 'Check whether a tracker issue is ready to implement'
+  default_prompt: 'Use $preflight to determine whether this issue is genuinely ready to be implemented against the current repository state.'

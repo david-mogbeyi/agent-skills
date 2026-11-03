@@ -1,0 +1,12 @@
+{
+  "name": "agent-skills",
+  "version": "0.1.0",
+  "description": "Ticket-to-pull-request skills for coding agents: prepare an issue, check it is ready, and review the pull request. Project facts come from a per-project profile.",
+  "license": "MIT",
+  "author": {
+    "name": "David Mogbeyi",
+    "url": "https://github.com/david-mogbeyi"
+  },
+  "homepage": "https://github.com/david-mogbeyi/agent-skills",
+  "repository": "https://github.com/david-mogbeyi/agent-skills"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Prepare'
+  short_description: 'Rewrite a tracker issue so an agent can implement it'
+  default_prompt: 'Use $prepare to rewrite this issue so it is implementation-ready for an AI coding agent.'

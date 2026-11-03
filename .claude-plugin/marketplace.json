@@ -1,0 +1,14 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "David Mogbeyi",
+    "url": "https://github.com/david-mogbeyi"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./",
+      "description": "Ticket-to-pull-request skills for coding agents: prepare an issue, check it is ready, and review the pull request."
+    }
+  ]
+}
