@@ -34,7 +34,7 @@ Copy [templates/project-profile.md](templates/project-profile.md) into your repo
 
 ```
 /plugin marketplace add david-mogbeyi/agent-skills
-/plugin install agent-skills@agent-skills
+/plugin install agent-skills@david-mogbeyi-skills
 ```
 
 Plugin skills are namespaced, for example `/agent-skills:preflight ABC-17`, so they never clash with a project's own skills of the same name.
