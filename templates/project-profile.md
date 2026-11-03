@@ -114,6 +114,33 @@ Product surfaces that tickets must not build unless the ticket explicitly
 asks for them. This stops an agent from building ahead of the roadmap.
 -->
 
+## Issue ordering
+
+<!--
+Optional. A rule that orders issues beyond the tracker's blocking relations,
+for example "a three-digit title prefix is the implementation order; the
+previous number must be merged first". Delete if blocking relations suffice.
+-->
+
+## Safety constraints
+
+<!--
+Binding rules for every skill run. Typical entries: environments tests must
+never target, third-party quotas a run could exhaust, test accounts and codes
+to use, "no real email or SMS from tests", processes or services not to touch,
+settings that need a human go-ahead.
+-->
+
+- Never run tests against a shared environment; use a disposable local one.
+- No real email, SMS, or push to a real person from any test or proof.
+
+## After a pull request opens
+
+<!--
+Optional. Steps do-ticket runs after its pull requests open, for example
+updating a launch checklist document. Delete if there are none.
+-->
+
 ---
 
 ## Tracker examples

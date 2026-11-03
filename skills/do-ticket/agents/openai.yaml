@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Do Ticket'
+  short_description: 'Implement one tracker issue end to end as review-ready pull requests'
+  default_prompt: 'Use $do-ticket to implement this issue end to end and open review-ready pull requests.'

@@ -6,7 +6,10 @@ Skills that take one tracker issue to a reviewed pull request with a coding agen
 |---|---|---|
 | `prepare` | Rewrites an issue so an agent can implement it: scope, out of scope, business rules, API contract, acceptance criteria, and guardrails against overbuilding. | Updates the issue description only |
 | `preflight` | Checks whether the repository is ready for that issue right now, and reports `READY`, `READY WITH ASSUMPTIONS`, or `BLOCKED` with evidence. | Nothing (read-only) |
+| `do-ticket` | Implements the issue end to end: plan, branch, code, tests, two adversarial review passes, and review-ready pull requests (one per touched repository, cross-linked when there are several). | Branch, commits, pull requests, issue status; never merges |
 | `pr-review` | Reviews a GitHub pull request against its issue, for correctness and for unnecessary complexity, runs the project's quality gates, and posts one review. | Posts one review; never approves unless asked |
+
+The usual order is `prepare` → `preflight` → `do-ticket` → `pr-review`. `do-ticket` also carries [engineering-lessons.md](skills/do-ticket/references/engineering-lessons.md), a list of failure modes worth checking any plan against.
 
 All three share one stance: **build the smallest clean solution that completely satisfies the current requirement, and make complexity earn its place.** A finding, a blocker, or a new table needs evidence, not taste.
 
@@ -20,7 +23,8 @@ The skills hold the process. Each project supplies its own facts in one file, `.
 - the quality-gate commands for each repository;
 - testing conventions and a project-specific review checklist;
 - the documents to read for certain kinds of issue;
-- what is out of scope by default.
+- what is out of scope by default;
+- safety constraints every run must respect, and any steps to take after a pull request opens.
 
 Copy [templates/project-profile.md](templates/project-profile.md) into your repository (or into the folder above several sibling repositories) and fill it in. Each skill looks in the repository root first, then in each parent folder. Without a profile the skills fall back to reading `AGENTS.md`, `CLAUDE.md`, the build manifest, and CI config, and tell you what they inferred.
 
