@@ -50,6 +50,21 @@ Examples for common trackers are at the bottom of this file.
 - **Read an issue (with comments, relations, attachments):** <!-- tool or command -->
 - **Update an issue description:** <!-- tool or command -->
 - **Comment on an issue:** <!-- tool or command -->
+- **Search issues:** <!-- tool or command; make-ticket uses it to find duplicates -->
+- **Create an issue:** <!-- tool or command -->
+- **Link two issues (related, blocks, duplicate):** <!-- tool or command -->
+
+### Defaults for a new issue
+
+<!--
+What make-ticket sets on every issue it creates. Leave a line out to leave
+the field unset. Priority, estimate and assignee are never set by default.
+-->
+
+- **Team:** <!-- e.g. ENG -->
+- **Project:** <!-- optional -->
+- **Initial status:** <!-- e.g. Backlog, Triage -->
+- **Labels:** <!-- e.g. bug for bugs, feature for features -->
 
 ## Branches, commits and pull requests
 
@@ -149,13 +164,22 @@ updating a launch checklist document. Delete if there are none.
 - Read: `get_issue` for the issue, `list_comments` for its discussion.
 - Update description: `save_issue` with the issue id and new `description`.
 - Comment: `save_comment`.
+- Search: `list_issues` with `query` (include closed issues).
+- Create: `save_issue` with `team`, `title`, `description` (no `id`).
+- Link: `save_issue` with `relatedTo`, `blocks`, `blockedBy`, or `duplicateOf`.
 
 **GitHub Issues (`gh` CLI)**
 - Read: `gh issue view <number> --comments --json title,body,labels,comments`
 - Update description: `gh issue edit <number> --body-file <file>`
 - Comment: `gh issue comment <number> --body-file <file>`
+- Search: `gh issue list --state all --search "<terms>" --json number,title,state`
+- Create: `gh issue create --title "<title>" --body-file <file> --label <label>`
+- Link: mention the other issue in the body (`Related to #12`); GitHub has no typed relations.
 
 **Jira (CLI or MCP connector)**
 - Read: the connector's get-issue tool, or `jira issue view <KEY> --comments 50`
 - Update description: the connector's edit tool, or `jira issue edit <KEY> --body "$(cat <file>)"`
 - Comment: `jira issue comment add <KEY> "$(cat <file>)"`
+- Search: the connector's search tool, or `jira issue list -q "text ~ '<terms>'"`
+- Create: the connector's create tool, or `jira issue create -t<Type> -s"<title>" -b"$(cat <file>)"`
+- Link: the connector's link tool, or `jira issue link <KEY> <OTHER> "Relates"`

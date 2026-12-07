@@ -1,78 +1,188 @@
+<div align="center">
+
 # agent-skills
 
-Skills that take one tracker issue to a reviewed pull request with a coding agent. They work with Claude Code and with Codex.
+**From a rough idea to a reviewed pull request, one tracker issue at a time.**
 
-| Skill | What it does | Changes anything? |
-|---|---|---|
-| `prepare` | Rewrites an issue so an agent can implement it: scope, out of scope, business rules, API contract, acceptance criteria, and guardrails against overbuilding. | Updates the issue description only |
-| `preflight` | Checks whether the repository is ready for that issue right now, and reports `READY`, `READY WITH ASSUMPTIONS`, or `BLOCKED` with evidence. | Nothing (read-only) |
-| `do-ticket` | Implements the issue end to end: plan, branch, code, tests, two adversarial review passes, and review-ready pull requests (one per touched repository, cross-linked when there are several). | Branch, commits, pull requests, issue status; never merges |
-| `pr-review` | Reviews a GitHub pull request against its issue, for correctness and for unnecessary complexity, runs the project's quality gates, and posts one review. | Posts one review; never approves unless asked |
+Five skills for coding agents that write the ticket, sharpen it, check it, build it, and review it.<br>
+They work with **Claude Code** and **Codex**, and with Linear, GitHub Issues, or Jira.
 
-The usual order is `prepare` → `preflight` → `do-ticket` → `pr-review`. `do-ticket` also carries [engineering-lessons.md](skills/do-ticket/references/engineering-lessons.md), a list of failure modes worth checking any plan against.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757)
+![Codex](https://img.shields.io/badge/Codex-skills-111111)
 
-All three share one stance: **build the smallest clean solution that completely satisfies the current requirement, and make complexity earn its place.** A finding, a blocker, or a new table needs evidence, not taste.
+[Quick start](#quick-start) · [The skills](#the-skills) · [Project profile](#plug-in-your-project) · [Install](#install) · [Layout](#repository-layout)
 
-## How a project plugs in
+</div>
 
-The skills hold the process. Each project supplies its own facts in one file, `.agents/project-profile.md`, which records:
+---
 
-- the repositories and their base branches (one repository or several);
-- the issue tracker, and the exact tool or command to read, update, and comment on an issue;
-- branch and pull request naming;
-- the quality-gate commands for each repository;
-- testing conventions and a project-specific review checklist;
-- the documents to read for certain kinds of issue;
-- what is out of scope by default;
-- safety constraints every run must respect, and any steps to take after a pull request opens.
+## The pipeline
 
-Copy [templates/project-profile.md](templates/project-profile.md) into your repository (or into the folder above several sibling repositories) and fill it in. Each skill looks in the repository root first, then in each parent folder. Without a profile the skills fall back to reading `AGENTS.md`, `CLAUDE.md`, the build manifest, and CI config, and tell you what they inferred.
-
-## Install
-
-### Claude Code (plugin)
-
+```mermaid
+flowchart LR
+    idea(["💡 Rough idea<br/>or bug report"]) --> make["<b>make-ticket</b><br/>creates the issue"]
+    make --> prep["<b>prepare</b><br/>rewrites it as a contract"]
+    prep --> pre{"<b>preflight</b><br/>ready?"}
+    pre -- "READY" --> do["<b>do-ticket</b><br/>builds it, opens PRs"]
+    pre -- "BLOCKED" --> prep
+    do --> review["<b>pr-review</b><br/>reviews the PR"]
+    review --> merge(["✅ Human merges"])
 ```
+
+Each step is its own skill, so you can enter anywhere: run `prepare` on an issue someone else wrote, or `pr-review` on a pull request a person opened.
+
+> [!IMPORTANT]
+> **One rule runs through every skill: build the smallest clean solution that completely satisfies the current requirement, and make complexity earn its place.**
+> A new table, a blocker, or a review finding needs evidence, not taste.
+
+## Quick start
+
+```text
 /plugin marketplace add david-mogbeyi/agent-skills
 /plugin install agent-skills@david-mogbeyi-skills
 ```
 
-Plugin skills are namespaced, for example `/agent-skills:preflight ABC-17`, so they never clash with a project's own skills of the same name.
+Then, in your project:
 
-### Codex
-
+```text
+/agent-skills:make-ticket CSV export drops rows after the first 1,000
+/agent-skills:prepare ABC-42
+/agent-skills:preflight ABC-42
+/agent-skills:do-ticket ABC-42
+/agent-skills:pr-review #118
 ```
+
+> [!TIP]
+> Add a [project profile](#plug-in-your-project) first. The skills run without one, but with it they know your tracker, your branches, and the exact commands that prove a change.
+
+## The skills
+
+| | Skill | What it does | What it changes |
+|:-:|---|---|---|
+| 📝 | [**make-ticket**](skills/make-ticket/SKILL.md) | Turns a rough request (an idea, a bug report, a stack trace, a pasted thread) into one new, well-formed issue. Searches for duplicates first and checks names against the repository. | Creates issues and their links |
+| 🧭 | [**prepare**](skills/prepare/SKILL.md) | Rewrites an issue so an agent can implement it: scope, out of scope, business rules, API contract, acceptance criteria, and guardrails against overbuilding. | The issue description only |
+| 🛫 | [**preflight**](skills/preflight/SKILL.md) | Checks whether the repository is ready for the issue right now, and reports `READY`, `READY WITH ASSUMPTIONS`, or `BLOCKED` with evidence. | Nothing, it is read-only |
+| 🛠️ | [**do-ticket**](skills/do-ticket/SKILL.md) | Implements the issue end to end: plan, branch, code, tests, two adversarial review passes, and review-ready pull requests, one per touched repository, cross-linked. | Branches, commits, PRs, issue status. Never merges |
+| 🔍 | [**pr-review**](skills/pr-review/SKILL.md) | Reviews a pull request against its issue, for correctness and for unnecessary complexity, runs the quality gates, and posts one review. | One review. Approves only when asked |
+
+<details>
+<summary><b>When to use which</b></summary>
+
+<br>
+
+| You have | Run |
+|---|---|
+| An idea, a complaint, an error log, a Slack thread | `make-ticket` |
+| An issue that is vague, or prescribes too much | `prepare` |
+| A prepared issue, and you want to know if work can start | `preflight` |
+| A ready issue | `do-ticket` |
+| An open pull request | `pr-review` |
+
+`do-ticket` also carries [engineering-lessons.md](skills/do-ticket/references/engineering-lessons.md), a list of failure modes worth checking any plan against, whether or not an agent writes the code.
+
+</details>
+
+## Plug in your project
+
+The skills hold the process. Your project supplies the facts in one file: **`.agents/project-profile.md`**.
+
+```text
+your-repo/                          or, for several repositories:
+└── .agents/                        workspace/
+    └── project-profile.md          ├── .agents/project-profile.md
+                                    ├── api/
+                                    └── web/
+```
+
+Copy [templates/project-profile.md](templates/project-profile.md) and fill it in. It records:
+
+| Section | For example |
+|---|---|
+| **Repositories** | names, paths, roles, base branches, merge order |
+| **Tracker** | how to read, search, create, update, link, and comment on an issue |
+| **New issue defaults** | team, project, initial status, labels |
+| **Naming** | branch and pull request formats |
+| **Quality gates** | the exact format, lint, type, test, and build commands per repository |
+| **Testing conventions** | where tests live, which level is preferred |
+| **Authoritative documents** | which spec to read for which kind of issue |
+| **Review checklist** | project rules `pr-review` enforces |
+| **Out of scope by default** | surfaces no ticket should build unasked |
+| **Safety constraints** | environments tests must never touch, quotas, test accounts |
+
+Each skill looks for the profile in the repository root, then in each parent folder. Without one, it falls back to `AGENTS.md`, `CLAUDE.md`, the build manifest, and CI config, and tells you what it inferred.
+
+## Install
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**Claude Code (plugin)**<br>
+*recommended*
+
+```text
+/plugin marketplace add david-mogbeyi/agent-skills
+/plugin install agent-skills@david-mogbeyi-skills
+```
+
+Skills are namespaced, for example `/agent-skills:preflight ABC-17`, so they never clash with a project's own skills.
+
+</td>
+<td width="33%" valign="top">
+
+**Codex**
+
+```bash
 git clone https://github.com/david-mogbeyi/agent-skills.git
 agent-skills/scripts/install.sh --codex
 ```
 
-This links each skill into `~/.agents/skills`. Invoke one with `$preflight ABC-17`. The script never overwrites an existing skill folder; it reports the conflict instead.
+Links each skill into `~/.agents/skills`. Invoke one with `$preflight ABC-17`.
 
-### Claude Code without the plugin
+</td>
+<td width="33%" valign="top">
 
-`scripts/install.sh --claude` links the skills into `~/.claude/skills` under their plain names.
+**Claude Code, no plugin**
 
-## Layout
-
+```bash
+agent-skills/scripts/install.sh --claude
 ```
-skills/<name>/SKILL.md          the skill (shared format for Claude Code and Codex)
-skills/<name>/references/       templates and rubrics the skill reads
+
+Links the skills into `~/.claude/skills` under their plain names, for example `/preflight ABC-17`.
+
+</td>
+</tr>
+</table>
+
+The install script never overwrites an existing skill folder; it reports the conflict instead. Add `--dry-run` to see what it would do.
+
+## Repository layout
+
+```text
+skills/<name>/SKILL.md            the skill (one format for Claude Code and Codex)
+skills/<name>/references/         templates and rubrics the skill reads
 skills/<name>/agents/openai.yaml  Codex display metadata
-templates/project-profile.md    the file each project fills in
-.claude-plugin/                 Claude Code plugin and marketplace manifests
-scripts/install.sh              links skills for Codex or Claude Code
-scripts/leak-check.sh           blocks private terms from being committed
+templates/project-profile.md      the file each project fills in
+.claude-plugin/                   Claude Code plugin and marketplace manifests
+scripts/install.sh                links skills for Codex or Claude Code
+scripts/leak-check.sh             blocks private terms from being committed
 ```
 
-## Keeping private details out
+<details>
+<summary><b>Keeping private details out</b></summary>
+
+<br>
 
 These skills were extracted from private projects. `scripts/leak-check.sh` fails if any file contains a term from a denylist kept **outside** the repository (`~/.config/agent-skills/denylist.txt`, or the path in `AGENT_SKILLS_DENYLIST`), so the list itself is never published. Link it as a pre-commit hook:
 
-```
+```bash
 ln -s ../../scripts/leak-check.sh .git/hooks/pre-commit
 ```
 
 Run `scripts/leak-check.sh --history` before making the repository public, to check every past commit too.
+
+</details>
 
 ## License
 

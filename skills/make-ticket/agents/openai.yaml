@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Make Ticket'
+  short_description: 'Turn a rough idea or bug report into a new tracker issue'
+  default_prompt: 'Use $make-ticket to turn this into a well-formed tracker issue.'
