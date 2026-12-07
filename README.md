@@ -11,7 +11,7 @@ They work with **Claude Code** and **Codex**, and with Linear, GitHub Issues, or
 ![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757)
 ![Codex](https://img.shields.io/badge/Codex-skills-111111)
 
-[Quick start](#quick-start) · [The skills](#the-skills) · [Learning loop](#the-learning-loop) · [Project profile](#plug-in-your-project) · [Install](#install) · [Layout](#repository-layout)
+[Quick start](#quick-start) · [The skills](#the-skills) · [Learning loop](#the-learning-loop) · [Project profile](#plug-in-your-project) · [Install](#install) · [Layout](#repository-layout) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -195,18 +195,24 @@ skills/<name>/agents/openai.yaml  Codex display metadata
 templates/project-profile.md      the file each project fills in
 .claude-plugin/                   Claude Code plugin and marketplace manifests
 scripts/install.sh                links skills for Codex or Claude Code
+scripts/pre-commit.sh             the pre-commit hook: runs the two checks below
 scripts/leak-check.sh             blocks private terms from being committed
+scripts/changelog-check.sh        blocks shipped changes that skip the changelog
+CHANGELOG.md                      what changed in each version
+AGENTS.md                         rules for agents (and people) changing this repository
 ```
+
+Every change that ships to users is recorded in [CHANGELOG.md](CHANGELOG.md). The pre-commit hook enforces it: a commit that touches a skill, the profile template, a manifest, or a script without a changelog entry is refused. See [AGENTS.md](AGENTS.md) for how to write an entry and cut a version.
 
 <details>
 <summary><b>Keeping private details out</b></summary>
 
 <br>
 
-These skills were extracted from private projects. `scripts/leak-check.sh` fails if any file contains a term from a denylist kept **outside** the repository (`~/.config/agent-skills/denylist.txt`, or the path in `AGENT_SKILLS_DENYLIST`), so the list itself is never published. Link it as a pre-commit hook:
+These skills were extracted from private projects. `scripts/leak-check.sh` fails if any file contains a term from a denylist kept **outside** the repository (`~/.config/agent-skills/denylist.txt`, or the path in `AGENT_SKILLS_DENYLIST`), so the list itself is never published. It runs in the pre-commit hook, which you install once per clone:
 
 ```bash
-ln -s ../../scripts/leak-check.sh .git/hooks/pre-commit
+ln -sf ../../scripts/pre-commit.sh .git/hooks/pre-commit
 ```
 
 Run `scripts/leak-check.sh --history` before making the repository public, to check every past commit too.

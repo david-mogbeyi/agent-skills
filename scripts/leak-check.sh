@@ -11,7 +11,7 @@
 # One case-insensitive fixed string per line; blank lines and # comments ignored.
 #
 # Install as a pre-commit hook:
-#   ln -s ../../scripts/leak-check.sh .git/hooks/pre-commit
+#   ln -sf ../../scripts/pre-commit.sh .git/hooks/pre-commit   (runs this and changelog-check.sh)
 
 set -euo pipefail
 
