@@ -6,6 +6,8 @@ While the version is below 1.0, a minor version adds or changes a skill, and a p
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-08
+
 ### Added
 
 - **`setup-repo`**: lays the technical and AI-agent foundation of a repository as an ordered series of small pull requests: pinned toolchain and hooks, `AGENTS.md` and the project profile, validated configuration, API conventions (error envelope, request IDs, redacted logging, health checks, a committed API document with a drift check), ordered migrations, a test foundation with database safety guards, CI with an aggregate required check, containers, and agent wiring. It settles the decisions that are expensive to reverse (money, time, IDs) before the first feature, and records conditional infrastructure (jobs, outbox, brokers, replicas) with the trigger that would justify it instead of building it. On an existing repository it audits against the same baseline and builds only the phases you approve.
@@ -67,7 +69,8 @@ While the version is below 1.0, a minor version adds or changes a skill, and a p
 - **`pr-review`**: reviews a pull request for correctness and unnecessary complexity, and posts one review.
 - The per-project profile template, the Claude Code plugin and marketplace manifests, `scripts/install.sh` for Codex and Claude Code, and `scripts/leak-check.sh`.
 
-[Unreleased]: https://github.com/david-mogbeyi/agent-skills/compare/4c2d615...HEAD
+[Unreleased]: https://github.com/david-mogbeyi/agent-skills/compare/3983d4b...HEAD
+[0.5.0]: https://github.com/david-mogbeyi/agent-skills/compare/4c2d615...3983d4b
 [0.4.0]: https://github.com/david-mogbeyi/agent-skills/compare/9f99e94...4c2d615
 [0.3.0]: https://github.com/david-mogbeyi/agent-skills/compare/64c408e...9f99e94
 [0.2.1]: https://github.com/david-mogbeyi/agent-skills/compare/78befa1...64c408e
