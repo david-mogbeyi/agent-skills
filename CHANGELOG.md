@@ -6,6 +6,8 @@ While the version is below 1.0, a minor version adds or changes a skill, and a p
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-08
+
 ### Added
 
 - Five lessons in `do-ticket`'s `engineering-lessons.md` from the first `retro` run on a real project: paginate until a page comes back empty; match an upload by the id it returned; a gate that fails for its own reasons hides real failures; skipped end-to-end tests mean untested when they are the only tests; generate files in the formatter's format.
@@ -73,8 +75,9 @@ While the version is below 1.0, a minor version adds or changes a skill, and a p
 - **`pr-review`**: reviews a pull request for correctness and unnecessary complexity, and posts one review.
 - The per-project profile template, the Claude Code plugin and marketplace manifests, `scripts/install.sh` for Codex and Claude Code, and `scripts/leak-check.sh`.
 
-[Unreleased]: https://github.com/david-mogbeyi/agent-skills/compare/3983d4b...HEAD
-[0.5.0]: https://github.com/david-mogbeyi/agent-skills/compare/4c2d615...3983d4b
+[Unreleased]: https://github.com/david-mogbeyi/agent-skills/compare/247d504...HEAD
+[0.5.1]: https://github.com/david-mogbeyi/agent-skills/compare/44b0da1...247d504
+[0.5.0]: https://github.com/david-mogbeyi/agent-skills/compare/4c2d615...44b0da1
 [0.4.0]: https://github.com/david-mogbeyi/agent-skills/compare/9f99e94...4c2d615
 [0.3.0]: https://github.com/david-mogbeyi/agent-skills/compare/64c408e...9f99e94
 [0.2.1]: https://github.com/david-mogbeyi/agent-skills/compare/78befa1...64c408e
