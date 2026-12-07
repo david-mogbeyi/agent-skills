@@ -19,6 +19,8 @@ The philosophy this review protects (shared with `prepare` and `do-ticket`) is: 
 
 Find `.agents/project-profile.md`: first in the current repository root, then in each parent folder. Read it in full. It names the base branch, the tracker and how to read it, the issue id and branch conventions, the quality-gate commands, the testing conventions, the review checklist, and what is out of scope by default.
 
+If `.agents/lessons.md` sits beside the profile, read it too, and treat its entries as review-checklist items for the areas they name: each is a trap this project has already paid for.
+
 If there is no profile, continue by discovery from `AGENTS.md`, `CLAUDE.md`, the build manifest, and the CI config, and disclose in the summary which facts you inferred.
 
 ## Preserve review-only scope and truth

@@ -1,7 +1,7 @@
 {
   "name": "agent-skills",
-  "version": "0.3.0",
-  "description": "Ticket-to-pull-request skills for coding agents: create an issue from a rough request, prepare it, check it is ready, implement it as review-ready pull requests, and review them. Project facts come from a per-project profile.",
+  "version": "0.4.0",
+  "description": "Ticket-to-pull-request skills for coding agents: create an issue from a rough request, prepare it, check it is ready, implement it (fully or fast) as review-ready pull requests, review them, and learn from finished work. Project facts come from a per-project profile.",
   "license": "MIT",
   "author": {
     "name": "David Mogbeyi",

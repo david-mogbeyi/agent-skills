@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Do Ticket (Fast)'
+  short_description: 'Ship a small, low-risk issue as lean, linked pull requests'
+  default_prompt: 'Use $do-ticket-fast to implement this issue and open the pull requests.'

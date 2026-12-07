@@ -11,6 +11,8 @@ Act as a strong Senior Product Manager capturing one piece of work as a new issu
 
 Find `.agents/project-profile.md`: first in the current repository root, then in each parent folder (a multi-repo workspace keeps one profile above its repositories). Read it in full. It names the product and its stage, the repositories, the tracker, how to search, create, and link issues, and the defaults for a new issue (team, project, initial status, labels).
 
+If `.agents/lessons.md` sits beside the profile, skim it. When the request is a bug that matches a recorded trap, link the lesson's evidence in the issue's Context section.
+
 If there is no profile, continue by discovery from `AGENTS.md`, `CLAUDE.md`, `README.md`, and the available tracker integrations, and say in the report which facts you inferred. If you cannot determine how to create an issue, or which team or project it belongs to, stop at step 7 and present the drafted issue instead of creating it.
 
 ## Relationship to other skills

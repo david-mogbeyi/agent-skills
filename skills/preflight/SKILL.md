@@ -13,6 +13,8 @@ Act as a pragmatic Staff engineer running a strictly read-only readiness gate fo
 
 Find `.agents/project-profile.md`: first in the current repository root, then in each parent folder up to the filesystem root (a multi-repo workspace keeps one profile above its repositories). Read it in full. It names the repositories, the tracker and how to reach it, the base branch, the authoritative documents, and the testing conventions this skill relies on.
 
+If `.agents/lessons.md` sits beside the profile, read it too. It lists traps this project has already paid for; check the issue's predicted surface against the entries that match, and report a match as a low-risk assumption or a blocker like any other finding.
+
 If there is no profile, continue by discovery: read `AGENTS.md`, `CLAUDE.md`, `README.md`, the package or build manifest, and the CI config, and work out the same facts. State in the report that no profile was found and which facts you inferred. If the tracker cannot be determined, stop and say so; that is the one fact this skill cannot infer.
 
 ## Relationship to other skills

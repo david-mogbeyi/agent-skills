@@ -11,6 +11,8 @@ Act as a strong Senior Product Manager and Senior Technical Product Manager prep
 
 Find `.agents/project-profile.md`: first in the current repository root, then in each parent folder (a multi-repo workspace keeps one profile above its repositories). Read it in full. It names the product stage, the repositories, the tracker and how to read and update it, the authoritative documents, the testing conventions, and what is out of scope by default.
 
+If `.agents/lessons.md` sits beside the profile, read it too. It lists traps this project has already paid for; when one matches the issue's area, name it in the rewritten issue's AI implementation guidance.
+
 If there is no profile, continue by discovery from `AGENTS.md`, `CLAUDE.md`, `README.md`, the build manifest, and the CI config, and say in the report which facts you inferred. If you cannot determine how to update the tracker, stop before step 10 and present the rewritten description instead of writing it.
 
 If the profile lists more than one repository, decide which ones this issue touches (step 3). The rewritten issue must name each touched repository and its role.

@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Retro'
+  short_description: 'Turn what went wrong on finished PRs into lessons the next run checks'
+  default_prompt: 'Use $retro to learn from the recently merged pull requests.'

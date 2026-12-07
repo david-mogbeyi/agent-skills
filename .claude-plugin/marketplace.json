@@ -8,7 +8,7 @@
     {
       "name": "agent-skills",
       "source": "./",
-      "description": "Ticket-to-pull-request skills for coding agents: create an issue, prepare it, check it is ready, implement it, and review the pull request."
+      "description": "Ticket-to-pull-request skills for coding agents: create an issue, prepare it, check it, implement it, review the pull request, and learn from the result."
     }
   ]
 }

@@ -12,6 +12,10 @@ prove the work.
 
 Delete the guidance comments once a section is filled in. Delete a section
 that does not apply rather than leaving it empty.
+
+Lessons learned on finished work live next to this file, in
+`.agents/lessons.md`. The retro skill writes it and every other skill reads
+it. You do not need to create it by hand.
 -->
 
 ## Product
@@ -92,6 +96,18 @@ start it. Skills cross-check these against CI config, and CI wins on conflict.
 | Integration tests | `npm run test:integration` | Postgres on `TEST_DATABASE_URL` |
 | Build | `npm run build` | |
 
+## Worktrees
+
+<!--
+Optional. The command that creates an isolated worktree for an issue, and the
+one that removes it, if the project has its own tool (for example one that
+also gives the worktree its own database and ports). Without this section the
+skills use `git worktree add` and `git worktree remove`.
+-->
+
+- **Create:** <!-- e.g. `scripts/wt new <issue-id> <repo> --branch <branch>` -->
+- **Remove:** <!-- e.g. `scripts/wt done <issue-id>` -->
+
 ## Testing conventions
 
 <!--
@@ -128,6 +144,17 @@ to where the rule is written down (AGENTS.md section, file, or example).
 Product surfaces that tickets must not build unless the ticket explicitly
 asks for them. This stops an agent from building ahead of the roadmap.
 -->
+
+## Careful areas
+
+<!--
+Areas where do-ticket-fast must hand over to the full do-ticket flow, on top
+of its built-in list (new tables, data backfills, money and payments, auth
+and permissions, contracts installed clients rely on). Name the repository,
+directory, or domain, and why.
+-->
+
+- <!-- e.g. `mobile/`: store builds are live and cannot be rolled back quickly -->
 
 ## Issue ordering
 

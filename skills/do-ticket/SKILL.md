@@ -1,6 +1,6 @@
 ---
 name: do-ticket
-description: Implement exactly one tracker issue end to end as tested, review-ready GitHub pull requests: one pull request when the work stays in one repository, or one cross-linked pull request per touched repository when it spans several. Compiles a detailed plan and proceeds directly to implementation. Use only for explicit requests such as `/do-ticket ABC-30`, `$do-ticket <issue URL>`, "use do-ticket to implement this issue," or "complete this ticket end to end and open a PR." Do not trigger for general tracker or GitHub questions, issue summaries, planning-only requests (use `prepare` or `preflight`), or PR reviews (use `pr-review`).
+description: Implement exactly one tracker issue end to end as tested, review-ready GitHub pull requests: one pull request when the work stays in one repository, or one cross-linked pull request per touched repository when it spans several. Compiles a detailed plan and proceeds directly to implementation. Use only for explicit requests such as `/do-ticket ABC-30`, `$do-ticket <issue URL>`, "use do-ticket to implement this issue," or "complete this ticket end to end and open a PR." Do not trigger for general tracker or GitHub questions, issue summaries, planning-only requests (use `prepare` or `preflight`), or PR reviews (use `pr-review`). For a small, low-risk issue the user asks to do fast, use `do-ticket-fast`.
 ---
 
 # Do Ticket
@@ -18,6 +18,8 @@ Read [pr-description-template.md](references/pr-description-template.md) before 
 ## 0. Load the project profile
 
 Find `.agents/project-profile.md`: first in the current repository root, then in each parent folder (a multi-repo workspace keeps one profile above its repositories). Read it in full. It gives the repositories and base branches, the tracker and how to read, update, and comment on issues, branch and pull request naming, the quality-gate commands, testing conventions, authoritative documents, what is out of scope by default, safety constraints, and anything to do after a pull request opens.
+
+If `.agents/lessons.md` sits beside the profile, read it too. It lists traps this project has already paid for, recorded by `retro`; check the plan in step 8 and the diff in step 12 against the entries that match, alongside [engineering-lessons.md](references/engineering-lessons.md).
 
 If there is no profile, discover the same facts from `AGENTS.md`, `CLAUDE.md`, `README.md`, the build manifest, CI config, and the PR template, and record in the PR which facts you inferred. If you cannot determine how to read the tracker or push and open a PR, stop in step 2.
 
