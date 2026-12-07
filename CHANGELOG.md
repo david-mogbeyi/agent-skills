@@ -8,6 +8,7 @@ While the version is below 1.0, a minor version adds or changes a skill, and a p
 
 ### Added
 
+- **`setup-repo`**: lays the technical and AI-agent foundation of a repository as an ordered series of small pull requests: pinned toolchain and hooks, `AGENTS.md` and the project profile, validated configuration, API conventions (error envelope, request IDs, redacted logging, health checks, a committed API document with a drift check), ordered migrations, a test foundation with database safety guards, CI with an aggregate required check, containers, and agent wiring. It settles the decisions that are expensive to reverse (money, time, IDs) before the first feature, and records conditional infrastructure (jobs, outbox, brokers, replicas) with the trigger that would justify it instead of building it. On an existing repository it audits against the same baseline and builds only the phases you approve.
 - `CHANGELOG.md`, and an `AGENTS.md` that asks every change to record itself here.
 - `scripts/changelog-check.sh`, run by the new `scripts/pre-commit.sh` hook alongside the leak check. It fails a commit that changes a skill, the profile template, a manifest, or a script without updating this file, and a version bump with no matching section here.
 

@@ -4,7 +4,7 @@
 
 **From a rough idea to a reviewed pull request, one tracker issue at a time, and a little better every time.**
 
-Seven skills for coding agents that write the ticket, sharpen it, check it, build it, review it, and learn from how it went.<br>
+Eight skills for coding agents that lay the repository's foundation, then write the ticket, sharpen it, check it, build it, review it, and learn from how it went.<br>
 They work with **Claude Code** and **Codex**, and with Linear, GitHub Issues, or Jira.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -60,7 +60,7 @@ Then, in your project:
 ```
 
 > [!TIP]
-> Add a [project profile](#plug-in-your-project) first. The skills run without one, but with it they know your tracker, your branches, and the exact commands that prove a change.
+> Add a [project profile](#plug-in-your-project) first. The skills run without one, but with it they know your tracker, your branches, and the exact commands that prove a change. Starting a new repository? `/agent-skills:setup-repo` builds the foundation and writes the profile for you.
 
 ## The skills
 
@@ -72,6 +72,7 @@ Then, in your project:
 | 🛠️ | [**do-ticket**](skills/do-ticket/SKILL.md) | Implements the issue end to end: plan, branch, code, tests, two adversarial review passes, and review-ready pull requests, one per touched repository, cross-linked. | Branches, commits, PRs, issue status. Never merges |
 | ⚡ | [**do-ticket-fast**](skills/do-ticket-fast/SKILL.md) | The lean version for small, low-risk issues: a 5–10 line plan, focused checks, one self-review. Hands over to `do-ticket` for persistence, money, auth, or the project's careful areas. | Same as `do-ticket`. Never merges |
 | 🔍 | [**pr-review**](skills/pr-review/SKILL.md) | Reviews a pull request against its issue, for correctness and for unnecessary complexity, runs the quality gates, and posts one review. | One review. Approves only when asked |
+| 🏗️ | [**setup-repo**](skills/setup-repo/SKILL.md) | Lays a repository's foundation as a series of small pull requests: toolchain, `AGENTS.md`, validated configuration, API conventions, migrations, test foundation and CI, containers, and agent wiring. On an existing repository it audits against the same baseline and fills the gaps you approve. Writes the project profile. | Branches, commits, PRs, the profile. Never merges |
 | 🔁 | [**retro**](skills/retro/SKILL.md) | Reads what happened on finished PRs (review findings, fix commits, CI failures, reverts) and records the lessons proven by evidence in `.agents/lessons.md`, which every other skill reads. | The lessons file, and the profile when a fact in it was wrong |
 
 <details>
@@ -88,6 +89,7 @@ Then, in your project:
 | A small, low-risk ready issue: copy, config, a field, a bug in one place | `do-ticket-fast` |
 | An open pull request | `pr-review` |
 | Merged or closed PRs, a week of work, a painful review | `retro` |
+| A new repository, or one that agents keep tripping over | `setup-repo` |
 
 `do-ticket` also carries [engineering-lessons.md](skills/do-ticket/references/engineering-lessons.md), a list of failure modes worth checking any plan against, whether or not an agent writes the code.
 

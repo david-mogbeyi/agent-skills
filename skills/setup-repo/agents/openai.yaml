@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Setup Repo'
+  short_description: 'Lay the technical and AI-agent foundation of a new or existing repository'
+  default_prompt: 'Use $setup-repo to set up this repository.'
